@@ -89,6 +89,17 @@
   .field:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
   .field.error { border-color: #DC2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
 
+  /* Honeypot: скрытое поле-ловушка для ботов (не видно людям, но видно парсерам) */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 50;
     background: rgba(17, 24, 39, 0.45);
@@ -427,10 +438,14 @@
       <p class="mt-3 text-sm text-muted leading-relaxed">Мы открываем доступ волнами по 20 человек в неделю. Оставьте Telegram, чтобы получить бесплатный доступ первым.</p>
 
       <form id="accessForm" class="mt-6 space-y-4" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="company">Компания (не заполняйте)</label>
+          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </div>
         <div>
           <label class="block text-sm font-medium text-ink mb-1.5" for="name">Ваше имя</label>
           <input class="field" id="name" name="name" type="text" placeholder="Например, Анна" autocomplete="name" />
-          <p class="text-[13px] mt-1.5 hidden text-red-600" data-error="name">Пожалуйста, укажите имя</p>
+          <p class="text-[13px] mt-1.5 hidden text-red-600" data-error="name">Укажите корректное имя (минимум 2 буквы)</p>
         </div>
         <div>
           <label class="block text-sm font-medium text-ink mb-1.5" for="niche">Ниша (например, репетитор/юрист)</label>
@@ -502,10 +517,23 @@
     const name = document.getElementById("name");
     const niche = document.getElementById("niche");
     const telegram = document.getElementById("telegram");
+    const honeypot = document.getElementById("company");
     const submitBtn = form.querySelector('button[type="submit"]');
     const submitError = document.getElementById("submitError");
 
-    const okName = name.value.trim().length >= 2;
+    // Honeypot: если скрытое поле заполнено — это бот.
+    // Имитируем успешную отправку, но запрос в Telegram не уходит.
+    if (honeypot.value.trim() !== "") {
+      successText.textContent = "Заявка принята. Мы напишем вам в Telegram, когда подойдёт ваша волна.";
+      form.reset();
+      formView.classList.add("hidden");
+      successView.classList.remove("hidden");
+      return;
+    }
+
+    const nameValue = name.value.trim();
+    // Имя: минимум 2 символа и хотя бы одна буква (не только пробелы/знаки препинания)
+    const okName = nameValue.length >= 2 && /[A-Za-zА-Яа-яЁё]/.test(nameValue);
     const okNiche = niche.value.trim().length >= 2;
     const okTg = /^@?[a-zA-Z0-9_]{3,}$/.test(telegram.value.trim());
 
@@ -521,7 +549,7 @@
 
     submitError.classList.add("hidden");
 
-    const userName = name.value.trim();
+    const userName = nameValue;
     const tg = telegram.value.trim().replace(/^@?/, "@");
     const text =
       "🔥 Новая заявка на ЭкспертЛинк!\n" +
