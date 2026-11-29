@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ЭкспертЛинк — витрина, календарь и оплата для экспертов</title>
+<meta name="description" content="Мини-витрина для экспертов, фрилансеров и консультантов: упакуйте услуги, откройте онлайн-запись и принимайте оплату по СБП." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: "#FAFAFA",
+          ink: "#111827",
+          muted: "#6B7280",
+          line: "#E5E7EB",
+          brand: "#2563EB",
+          brandDark: "#1D4ED8",
+          brandSoft: "#EFF6FF",
+        },
+        fontFamily: {
+          sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: #FAFAFA;
+    color: #111827;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] { scroll-margin-top: 80px; }
+
+  /* Кнопки — единственный акцентный (синий) элемент */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .btn-primary { background: #2563EB; color: #FFFFFF; }
+  .btn-primary:hover { background: #1D4ED8; }
+  .btn-ghost { background: #FFFFFF; color: #111827; border-color: #E5E7EB; }
+  .btn-ghost:hover { background: #F9FAFB; }
+  .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 9px; }
+  .btn-lg { padding: 14px 26px; font-size: 16px; }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.04);
+  }
+
+  .field {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #111827;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field::placeholder { color: #9CA3AF; }
+  .field:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  .field.error { border-color: #DC2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(17, 24, 39, 0.45);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 28px;
+    box-shadow: 0 20px 50px -20px rgba(16, 24, 40, 0.35);
+  }
+
+  /* Макет смартфона — светлый чистый интерфейс */
+  .phone {
+    width: min(320px, 82vw);
+    aspect-ratio: 9 / 19;
+    border-radius: 40px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    padding: 10px;
+    box-shadow: 0 24px 48px -24px rgba(16, 24, 40, 0.22), 0 2px 6px rgba(16, 24, 40, 0.05);
+  }
+  .phone-screen {
+    height: 100%;
+    border-radius: 31px;
+    background: #FFFFFF;
+    border: 1px solid #F1F2F4;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+</style>
+</head>
+<body>
+
+<header class="sticky top-0 z-40 bg-white border-b border-line">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-lg bg-brand grid place-items-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 1 0-7l2-2a5 5 0 0 1 7 7l-1 1"/><path d="M14 11a5 5 0 0 1 0 7l-2 2a5 5 0 0 1-7-7l1-1"/></svg>
+      </span>
+      <span class="font-semibold text-ink">ЭкспертЛинк</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-muted">
+      <a href="#who" class="hover:text-ink transition-colors">Кому подойдёт</a>
+      <a href="#steps" class="hover:text-ink transition-colors">3 шага</a>
+      <a href="#pricing" class="hover:text-ink transition-colors">Тарифы</a>
+    </nav>
+    <button class="btn btn-primary btn-sm" data-modal-open>Ранний доступ</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="pt-20 pb-20 lg:pt-28 lg:pb-28">
+    <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
+
+      <div>
+        <h1 class="text-[40px] leading-[1.1] sm:text-[52px] lg:text-[56px] font-bold tracking-tight text-ink">
+          Витрина, календарь и&nbsp;оплата для&nbsp;экспертов
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-muted max-w-xl">
+          ЭкспертЛинк — мини-витрина для психологов, юристов, репетиторов и&nbsp;консультантов. Упакуйте услуги, откройте онлайн-запись и&nbsp;принимайте оплату по&nbsp;СБП — без сайтов и&nbsp;подрядчиков.
+        </p>
+        <div class="mt-9">
+          <button class="btn btn-primary btn-lg" data-modal-open>Создать витрину бесплатно</button>
+        </div>
+      </div>
+
+      <div class="flex justify-center lg:justify-end">
+        <div class="phone">
+          <div class="phone-screen">
+
+            <div class="px-4 pt-3.5 pb-2 flex items-center justify-between text-[11px] font-medium text-gray-400">
+              <span>9:41</span>
+              <span class="flex items-center gap-1">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2.5"/><path d="M22 11v2"/><rect x="4" y="9" width="10" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </div>
+
+            <div class="px-4 pt-1 pb-4 flex items-center gap-3 border-b border-line">
+              <div class="w-11 h-11 rounded-full bg-ink text-white grid place-items-center text-[14px] font-semibold shrink-0">АМ</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[14px] font-semibold text-ink">Анна Морозова</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="text-[12px] text-muted">Психолог · КПТ · онлайн</div>
+              </div>
+            </div>
+
+            <div class="flex-1 px-4 py-4 overflow-hidden">
+              <div class="text-[11px] font-medium uppercase tracking-wide text-gray-400 mb-3">Услуги</div>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between rounded-xl border border-line px-3.5 py-3">
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-medium text-ink">Онлайн-консультация</div>
+                    <div class="text-[11px] text-muted mt-0.5">50 минут · видеозвонок</div>
+                  </div>
+                  <div class="text-[13px] font-semibold text-ink shrink-0">3 500 ₽</div>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-line px-3.5 py-3">
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-medium text-ink">Разбор резюме</div>
+                    <div class="text-[11px] text-muted mt-0.5">45 минут · фидбек</div>
+                  </div>
+                  <div class="text-[13px] font-semibold text-ink shrink-0">2 000 ₽</div>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-line px-3.5 py-3">
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-medium text-ink">Диагностическая встреча</div>
+                    <div class="text-[11px] text-muted mt-0.5">20 минут · знакомство</div>
+                  </div>
+                  <div class="text-[13px] font-semibold text-ink shrink-0">Бесплатно</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 border-t border-line">
+              <button type="button" class="btn btn-primary w-full">Записаться онлайн</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="who" class="py-20 lg:py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Кому подойдёт</h2>
+      <p class="mt-4 text-lg text-muted max-w-2xl leading-relaxed">Одна аккуратная витрина для всех, кто продаёт своё время и&nbsp;знания.</p>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 border border-line grid place-items-center text-ink">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l8.8 8.6 8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-ink">Психологи и терапевты</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Записи на сессии без переписок и согласований времени.</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 border border-line grid place-items-center text-ink">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-ink">Юристы и адвокаты</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Консультации и разбор документов с оплатой сразу.</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 border border-line grid place-items-center text-ink">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2 6 2s6-1 6-2v-5"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-ink">Репетиторы</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Расписание занятий, оплата и материалы в одном месте.</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 border border-line grid place-items-center text-ink">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-ink">Маркетологи</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Аудит, стратегии и подписки с автоматической оплатой.</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 border border-line grid place-items-center text-ink">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-ink">Коучи и наставники</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Программы и разборы с понятной записью на сессии.</p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-10 h-10 rounded-xl bg-gray-50 border border-line grid place-items-center text-ink">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/></svg>
+          </div>
+          <h3 class="mt-4 font-semibold text-ink">Фрилансеры и дизайнеры</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Услуги, гайды и портфолио на одной чистой витрине.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="py-20 lg:py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Запуск за три шага</h2>
+      <p class="mt-4 text-lg text-muted max-w-2xl leading-relaxed">От идеи до первой записи — за один вечер.</p>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-5">
+
+        <div class="card p-7">
+          <div class="w-9 h-9 rounded-lg bg-gray-50 border border-line grid place-items-center text-sm font-semibold text-ink">01</div>
+          <h3 class="mt-4 font-semibold text-ink">Создайте витрину</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Заполните профиль: описание, услуги и цены. Займёт пару минут.</p>
+        </div>
+
+        <div class="card p-7">
+          <div class="w-9 h-9 rounded-lg bg-gray-50 border border-line grid place-items-center text-sm font-semibold text-ink">02</div>
+          <h3 class="mt-4 font-semibold text-ink">Настройте запись</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Подключите календарь и оплату по СБП. Клиенты выбирают время сами.</p>
+        </div>
+
+        <div class="card p-7">
+          <div class="w-9 h-9 rounded-lg bg-gray-50 border border-line grid place-items-center text-sm font-semibold text-ink">03</div>
+          <h3 class="mt-4 font-semibold text-ink">Делитесь ссылкой</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Отправьте ссылку в Telegram, Instagram или описании профиля.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="py-20 lg:py-24 border-t border-line">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Прозрачные тарифы</h2>
+      <p class="mt-4 text-lg text-muted max-w-2xl leading-relaxed">Начните бесплатно и переходите на Pro, когда вырастет поток.</p>
+
+      <div class="mt-12 grid md:grid-cols-2 gap-5 max-w-4xl">
+
+        <div class="card p-7 flex flex-col">
+          <div class="text-sm font-medium text-muted">Бесплатный старт</div>
+          <div class="mt-3 text-4xl font-bold tracking-tight text-ink">0 ₽</div>
+          <div class="mt-1 text-sm text-muted">навсегда</div>
+          <ul class="mt-6 space-y-3 text-sm text-ink">
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Витрина услуг и портфолио
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Онлайн-запись на услуги
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Оплата по СБП
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              До 3 услуг
+            </li>
+          </ul>
+          <button class="btn btn-ghost w-full mt-8" data-modal-open>Начать бесплатно</button>
+        </div>
+
+        <div class="card p-7 flex flex-col" style="border-color:#2563EB">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-medium text-muted">Pro</div>
+            <span class="text-[11px] font-medium text-brand bg-brandSoft rounded-full px-2.5 py-1">Популярный</span>
+          </div>
+          <div class="mt-3 text-4xl font-bold tracking-tight text-ink">990 ₽<span class="text-base font-medium text-muted">/мес</span></div>
+          <div class="mt-1 text-sm text-muted">для растущего потока</div>
+          <ul class="mt-6 space-y-3 text-sm text-ink">
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Всё из тарифа «Старт»
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Неограниченно услуг
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Продажа гайдов и курсов
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Аналитика записей и оплат
+            </li>
+          </ul>
+          <button class="btn btn-primary w-full mt-8" data-modal-open>Перейти на Pro</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24 border-t border-line">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink">Готовы получать записи вместо переписок?</h2>
+      <p class="mt-4 text-lg text-muted leading-relaxed">Оставьте заявку — подключим витрину бесплатно и&nbsp;поможем с&nbsp;первой настройкой.</p>
+      <div class="mt-9 flex justify-center">
+        <button class="btn btn-primary btn-lg" data-modal-open>Создать витрину бесплатно</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-line py-12">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-brand grid place-items-center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 1 0-7l2-2a5 5 0 0 1 7 7l-1 1"/><path d="M14 11a5 5 0 0 1 0 7l-2 2a5 5 0 0 1-7-7l1-1"/></svg>
+          </span>
+          <span class="font-semibold text-ink">ЭкспертЛинк</span>
+        </div>
+        <p class="mt-3 text-sm text-muted max-w-md">Российская альтернатива Stan Store и Calendly: витрина, запись и оплата по СБП.</p>
+      </div>
+      <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
+        <a href="#who" class="hover:text-ink transition-colors">Кому подойдёт</a>
+        <a href="#steps" class="hover:text-ink transition-colors">3 шага</a>
+        <a href="#pricing" class="hover:text-ink transition-colors">Тарифы</a>
+        <button class="hover:text-ink transition-colors" data-modal-open>Ранний доступ</button>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 mt-10 pt-6 border-t border-line text-[13px] text-muted">
+      © 2026 ЭкспертЛинк
+    </div>
+  </footer>
+
+</main>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+
+    <div class="flex items-start justify-between gap-4">
+      <h3 id="modalTitle" class="text-xl font-semibold text-ink">Получить ранний доступ</h3>
+      <button class="w-8 h-8 rounded-lg text-muted hover:text-ink hover:bg-gray-50 grid place-items-center transition-colors shrink-0" data-modal-close aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="formView">
+      <p class="mt-3 text-sm text-muted leading-relaxed">Мы открываем доступ волнами по 20 человек в неделю. Оставьте Telegram, чтобы получить бесплатный доступ первым.</p>
+
+      <form id="accessForm" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5" for="name">Ваше имя</label>
+          <input class="field" id="name" name="name" type="text" placeholder="Например, Анна" autocomplete="name" />
+          <p class="text-[13px] mt-1.5 hidden text-red-600" data-error="name">Пожалуйста, укажите имя</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5" for="niche">Ниша (например, репетитор/юрист)</label>
+          <input class="field" id="niche" name="niche" type="text" placeholder="Репетитор по математике" />
+          <p class="text-[13px] mt-1.5 hidden text-red-600" data-error="niche">Укажите вашу нишу</p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5" for="telegram">Ваш Telegram (@username)</label>
+          <input class="field" id="telegram" name="telegram" type="text" placeholder="@username" />
+          <p class="text-[13px] mt-1.5 hidden text-red-600" data-error="telegram">Введите корректный @username</p>
+        </div>
+        <button type="submit" class="btn btn-primary w-full mt-2">Отправить заявку</button>
+        <p id="submitError" class="hidden text-[13px] text-red-600 text-center leading-relaxed">Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.</p>
+        <p class="text-[12.5px] text-muted text-center">Нажимая кнопку, вы соглашаетесь на обработку персональных данных (152-ФЗ).</p>
+      </form>
+    </div>
+
+    <div id="successView" class="hidden text-center py-4">
+      <div class="mx-auto w-14 h-14 rounded-full bg-brandSoft grid place-items-center">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3 class="mt-4 text-xl font-semibold text-ink">Вы в списке!</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed" id="successText">Заявка принята. Мы напишем вам в Telegram, когда подойдёт ваша волна.</p>
+      <button class="btn btn-ghost w-full mt-6" data-modal-close>Хорошо, жду</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("modal");
+  const formView = document.getElementById("formView");
+  const successView = document.getElementById("successView");
+  const form = document.getElementById("accessForm");
+  const successText = document.getElementById("successText");
+
+  function openModal() {
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    formView.classList.remove("hidden");
+    successView.classList.add("hidden");
+    document.getElementById("submitError").classList.add("hidden");
+    setTimeout(() => document.getElementById("name").focus(), 60);
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    setTimeout(() => {
+      form.reset();
+      form.querySelectorAll(".field").forEach((f) => f.classList.remove("error"));
+      form.querySelectorAll("[data-error]").forEach((e) => e.classList.add("hidden"));
+    }, 200);
+  }
+
+  document.querySelectorAll("[data-modal-open]").forEach((b) => b.addEventListener("click", openModal));
+  document.querySelectorAll("[data-modal-close]").forEach((b) => b.addEventListener("click", closeModal));
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+  function showError(field, show) {
+    field.classList.toggle("error", show);
+    const msg = form.querySelector(`[data-error="${field.id}"]`);
+    if (msg) msg.classList.toggle("hidden", !show);
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name");
+    const niche = document.getElementById("niche");
+    const telegram = document.getElementById("telegram");
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitError = document.getElementById("submitError");
+
+    const okName = name.value.trim().length >= 2;
+    const okNiche = niche.value.trim().length >= 2;
+    const okTg = /^@?[a-zA-Z0-9_]{3,}$/.test(telegram.value.trim());
+
+    showError(name, !okName);
+    showError(niche, !okNiche);
+    showError(telegram, !okTg);
+
+    if (!okName || !okNiche || !okTg) {
+      const firstBad = [name, niche, telegram].find((f) => f.classList.contains("error"));
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    submitError.classList.add("hidden");
+
+    const userName = name.value.trim();
+    const tg = telegram.value.trim().replace(/^@?/, "@");
+    const text =
+      "🔥 Новая заявка на ЭкспертЛинк!\n" +
+      `Имя: ${userName}\n` +
+      `Ниша: ${niche.value.trim()}\n` +
+      `Telegram: ${tg}`;
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправка...";
+
+    try {
+      const res = await fetch(
+        "https://api.telegram.org/bot9150451184:AAE-Ln4ip8Q5jzXtXWYBLXIE_XGFu5XisRU/sendMessage",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: "8598019505", text }),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error("Telegram API error");
+
+      successText.textContent = `${userName}, заявка принята! Мы напишем вам в Telegram ${tg}, когда подойдёт ваша волна.`;
+      form.reset();
+      form.querySelectorAll(".field").forEach((f) => f.classList.remove("error"));
+      form.querySelectorAll("[data-error]").forEach((el) => el.classList.add("hidden"));
+      formView.classList.add("hidden");
+      successView.classList.remove("hidden");
+    } catch (err) {
+      submitError.classList.remove("hidden");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+</script>
+</body>
+</html>
