@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Артём Волков — пример витрины на Openly</title>
+<meta name="description" content="Живой пример публичной витрины специалиста на платформе Openly: услуги, выбор времени и оплата по СБП." />
+<link rel="icon" type="image/png" href="openly.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: "#0F172A",
+          line: "#E2E8F0",
+          brand: "#2563EB",
+          brandDark: "#1D4ED8",
+          brandSoft: "#EFF6FF",
+        },
+        fontFamily: {
+          sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "Inter", "system-ui", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: #0F172A;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.70);
+    border: 1px solid #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover { box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .btn-primary { background: #2563EB; color: #FFFFFF; }
+  .btn-primary:hover { background: #1D4ED8; }
+  .btn-ghost { background: #FFFFFF; color: #0F172A; border-color: #E2E8F0; }
+  .btn-ghost:hover { background: #F8FAFC; }
+  .btn-dark { background: #0F172A; color: #FFFFFF; }
+  .btn-dark:hover { background: #1E293B; }
+  .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 9px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #0F172A;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field::placeholder { color: #94A3B8; }
+  .field:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    padding: 11px 13px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #0F172A;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .opt:hover { border-color: rgba(191, 219, 254, 1); background: rgba(255, 255, 255, 0.85); }
+  .opt input { margin-top: 2px; width: 16px; height: 16px; accent-color: #2563EB; }
+
+  .slot {
+    background: rgba(255, 255, 255, 0.70);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0F172A;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .slot:hover { border-color: #2563EB; }
+  .slot.selected { border-color: #2563EB; background: rgba(239, 246, 255, 0.95); color: #1D4ED8; }
+
+  .icon-link {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    color: #475569;
+    background: rgba(255, 255, 255, 0.70);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .icon-link:hover { background: rgba(255, 255, 255, 0.95); color: #0F172A; border-color: rgba(255, 255, 255, 1); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 1);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+  }
+</style>
+</head>
+<body>
+
+<!-- Световая среда: пастельный градиент + статичные размытые пятна (без анимации) -->
+<div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+  <div class="absolute inset-0 bg-gradient-to-br from-[#F4F7FB] via-[#EDF2FA] to-[#E6EEFA]"></div>
+  <div class="absolute -top-28 -left-24 w-[440px] h-[440px] rounded-full bg-blue-300 blur-3xl opacity-40"></div>
+  <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-indigo-300 blur-3xl opacity-40"></div>
+  <div class="absolute -bottom-32 left-1/4 w-[420px] h-[420px] rounded-full bg-sky-200 blur-3xl opacity-40"></div>
+</div>
+
+<!-- Закреплённая панель -->
+<header class="sticky top-0 z-30 bg-white/65 backdrop-blur-xl border-b border-white/70 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+  <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-lg pointer-events-none select-none" style="background-image: url('openly.png'); background-size: cover; background-position: center;" role="img" aria-label="Openly"></div>
+      <span class="font-semibold text-ink">Openly</span>
+      <span class="hidden sm:inline text-slate-300">•</span>
+      <span class="hidden sm:inline text-[13px] text-slate-500 truncate">Пример публичной витрины</span>
+    </a>
+    <a href="index.html" class="btn btn-primary btn-sm shrink-0">Создать такую же бесплатно</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-8 lg:py-10">
+  <div class="grid lg:grid-cols-3 gap-6">
+
+    <!-- Левая колонка: специалист -->
+    <aside class="lg:col-span-1 lg:sticky lg:top-24 h-fit">
+      <div class="card overflow-hidden">
+
+        <!-- Синяя шапка-обложка: глубокий градиент в стиле Apple -->
+        <div class="h-28 bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#4F46E5] border-b border-white/20"></div>
+
+        <div class="px-5 pb-5">
+          <!-- Аватар: наполовину на синей шапке, наполовину на стеклянной части карточки -->
+          <div class="-mt-10 w-20 h-20 rounded-full overflow-hidden ring-4 ring-white/80 border border-white/60 bg-slate-100">
+            <img
+              src="artem.png"
+              alt="Артём Волков"
+              class="w-full h-full object-cover pointer-events-none select-none"
+              draggable="false"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <div class="w-full h-full place-items-center text-[22px] font-semibold text-white bg-gradient-to-br from-slate-600 to-slate-900" style="display:none">АВ</div>
+          </div>
+
+          <h1 class="mt-4 text-xl font-bold tracking-tight text-[#0F172A]">Артём Волков</h1>
+          <p class="mt-0.5 text-sm text-slate-500">Продуктовый дизайнер и разработчик сайтов</p>
+
+          <span class="mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700 bg-emerald-50/80 border border-emerald-100 rounded-full px-2.5 py-1">🟢 В сети</span>
+
+          <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+            Помогаю запускать продукты и&nbsp;лендинги, которые продают: от&nbsp;прототипа и&nbsp;дизайна до&nbsp;готового кода.
+          </p>
+
+          <!-- Теги компетенций -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-medium text-slate-600 bg-slate-100/80 border border-slate-200/80 rounded-full px-2.5 py-1">Figma</span>
+            <span class="text-[11px] font-medium text-slate-600 bg-slate-100/80 border border-slate-200/80 rounded-full px-2.5 py-1">Тильда</span>
+            <span class="text-[11px] font-medium text-slate-600 bg-slate-100/80 border border-slate-200/80 rounded-full px-2.5 py-1">Лендинги</span>
+            <span class="text-[11px] font-medium text-slate-600 bg-slate-100/80 border border-slate-200/80 rounded-full px-2.5 py-1">Аудит</span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-3 border border-white/90 rounded-xl overflow-hidden divide-x divide-white/80 bg-white/40">
+            <div class="px-2 py-3 text-center">
+              <div class="text-[15px] font-semibold text-ink">7 лет</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">опыта</div>
+            </div>
+            <div class="px-2 py-3 text-center">
+              <div class="text-[15px] font-semibold text-ink">60+</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">проектов</div>
+            </div>
+            <div class="px-2 py-3 text-center">
+              <div class="text-[15px] font-semibold text-ink">5.0</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">рейтинг</div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <button type="button" class="icon-link" data-contact-icon aria-label="Telegram" title="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15z"/><path d="m8 13 8-6-5 9"/></svg>
+            </button>
+            <button type="button" class="icon-link" data-contact-icon aria-label="WhatsApp" title="WhatsApp / VK">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8 8 0 1 1 8 19.4L3 21z"/><path d="M8.5 9.5c0 3 2 5 5 5 .8 0 1.2-.6 1.2-1.2l-1.4-.9-1 .8c-1-.4-1.8-1.2-2.2-2.2l.8-1-.9-1.4c-.6 0-1.2.4-1.2 1.2z"/></svg>
+            </button>
+            <button type="button" class="icon-link" data-contact-icon aria-label="Email" title="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Правая колонка: услуги -->
+    <section class="lg:col-span-2 space-y-5">
+      <h2 class="text-lg font-bold tracking-tight text-ink">Услуги и материалы</h2>
+
+      <!-- Услуга 1: онлайн-разбор -->
+      <div class="card p-5 sm:p-6">
+        <span class="text-[11px] font-medium text-sky-700 bg-sky-50 border border-sky-100 rounded-full px-2.5 py-1">Онлайн-разбор</span>
+        <h3 class="mt-3 text-[17px] font-semibold text-ink">Экспресс-аудит сайта и конверсии</h3>
+        <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">Видеоразбор 20 минут: находим, где теряются заявки, и что исправить в первую очередь.</p>
+        <div class="mt-4 flex items-baseline gap-2">
+          <span class="text-2xl font-bold tracking-tight text-slate-900">2 500 ₽</span>
+          <span class="text-sm text-slate-400">за разбор</span>
+        </div>
+        <button class="btn btn-primary w-full mt-5" data-time data-service="Экспресс-аудит сайта и конверсии" data-price="2 500 ₽">Выбрать время и оплатить (СБП)</button>
+      </div>
+
+      <!-- Услуга 2: под ключ -->
+      <div class="card p-5 sm:p-6">
+        <span class="text-[11px] font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-full px-2.5 py-1">Под ключ</span>
+        <h3 class="mt-3 text-[17px] font-semibold text-ink">Дизайн и сборка лендинга</h3>
+        <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">Прототип, дизайн в Figma и вёрстка готовой страницы. Добавьте опции — итоговая цена обновится.</p>
+        <div class="mt-4 flex items-baseline gap-2">
+          <span id="landingPrice" class="text-2xl font-bold tracking-tight text-slate-900">15 000 ₽</span>
+          <span class="text-sm text-slate-400">базовая стоимость</span>
+        </div>
+        <div class="mt-4 space-y-2">
+          <label class="opt">
+            <input type="checkbox" data-add="5000" />
+            <span>Срочно за 2 дня <span class="text-slate-400">(+5 000 ₽)</span></span>
+          </label>
+          <label class="opt">
+            <input type="checkbox" data-add="3000" />
+            <span>Копирайтинг текстов <span class="text-slate-400">(+3 000 ₽)</span></span>
+          </label>
+        </div>
+        <button id="landingBtn" class="btn btn-primary w-full mt-5" data-action="contact">Обсудить задачу — 15 000 ₽</button>
+      </div>
+
+      <!-- Услуга 3: цифровой файл -->
+      <div class="card p-5 sm:p-6">
+        <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-2.5 py-1">Цифровой файл</span>
+        <h3 class="mt-3 text-[17px] font-semibold text-ink">Чек-лист: 25 точек роста конверсии</h3>
+        <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">PDF-файл с практическими рекомендациями, которые можно внедрять сразу.</p>
+        <div class="mt-4 flex items-baseline gap-2">
+          <span class="text-2xl font-bold tracking-tight text-slate-900">990 ₽</span>
+          <span class="text-sm text-slate-400">скачать сразу</span>
+        </div>
+        <button class="btn btn-dark w-full mt-5" data-buy>Купить файл сразу (СБП)</button>
+      </div>
+
+    </section>
+
+  </div>
+</main>
+
+<!-- Модальное окно -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <h3 id="modalTitle" class="text-lg font-semibold text-ink">Оформление</h3>
+        <p id="modalSub" class="text-sm text-slate-500 mt-1"></p>
+      </div>
+      <button class="w-8 h-8 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-50 grid place-items-center transition-colors shrink-0" data-modal-close aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Выбор времени -->
+    <div id="viewTime" class="hidden">
+      <p class="mt-5 text-sm font-medium text-ink">Выберите удобное время</p>
+      <div class="mt-3 grid grid-cols-2 gap-2" id="slots">
+        <button class="slot" data-slot="Сегодня, 14:00">Сегодня, 14:00</button>
+        <button class="slot" data-slot="Сегодня, 18:30">Сегодня, 18:30</button>
+        <button class="slot" data-slot="Завтра, 11:00">Завтра, 11:00</button>
+        <button class="slot" data-slot="Завтра, 16:00">Завтра, 16:00</button>
+        <button class="slot" data-slot="Ср, 12:00">Ср, 12:00</button>
+        <button class="slot" data-slot="Ср, 19:00">Ср, 19:00</button>
+      </div>
+      <button id="payTimeBtn" class="btn btn-primary w-full mt-5" disabled>Выберите время</button>
+      <p class="mt-3 text-[12.5px] text-slate-500 text-center">Оплата по СБП · чек приходит на почту</p>
+    </div>
+
+    <!-- Способ связи -->
+    <div id="viewContact" class="hidden">
+      <p class="mt-5 text-sm text-slate-600 leading-relaxed">Выберите удобный способ связи — отвечу в течение рабочего дня.</p>
+      <div class="mt-4 space-y-2">
+        <button class="btn btn-primary w-full" data-contact="Telegram">Написать в Telegram</button>
+        <button class="btn btn-ghost w-full" data-contact="WhatsApp / VK">Написать в WhatsApp / VK</button>
+        <button class="btn btn-ghost w-full" id="phoneToggle">Оставить телефон, если нет мессенджеров</button>
+      </div>
+      <div id="phoneBox" class="hidden mt-3">
+        <input class="field" id="phoneInput" type="tel" placeholder="+7 999 123-45-67" />
+        <button class="btn btn-primary w-full mt-3" id="phoneSubmit">Отправить</button>
+      </div>
+    </div>
+
+    <!-- Покупка файла -->
+    <div id="viewBuy" class="hidden">
+      <p class="mt-5 text-sm text-slate-600 leading-relaxed">Файл придёт на&nbsp;почту сразу после оплаты. Стоимость — <span class="font-semibold text-ink">990 ₽</span>.</p>
+      <button id="payBuyBtn" class="btn btn-primary w-full mt-5">Оплатить 990 ₽ по СБП</button>
+    </div>
+
+    <!-- Готово -->
+    <div id="viewDone" class="hidden text-center py-2">
+      <div class="mx-auto w-14 h-14 rounded-full bg-brandSoft grid place-items-center">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3 class="mt-4 text-lg font-semibold text-ink">Готово!</h3>
+      <p class="mt-2 text-sm text-slate-500 leading-relaxed" id="doneText"></p>
+      <button class="btn btn-ghost w-full mt-6" data-modal-close>Закрыть</button>
+    </div>
+
+    <!-- Контакты (иконки в профиле) -->
+    <div id="viewContacts" class="hidden">
+      <p class="mt-5 text-sm text-slate-600 leading-relaxed">Демо-режим Openly: на реальной странице здесь откроется прямой диалог со&nbsp;специалистом или скопируется его контакт.</p>
+      <a href="index.html" class="btn btn-primary w-full mt-5">Создать свою витрину</a>
+    </div>
+
+    <div class="mt-5 flex justify-center">
+      <span class="text-[11px] font-medium text-slate-500 bg-white/60 border border-white/90 rounded-full px-2.5 py-1">Демо-режим Openly</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSub = document.getElementById("modalSub");
+  const doneText = document.getElementById("doneText");
+  const views = ["viewTime", "viewContact", "viewBuy", "viewDone", "viewContacts"].map((id) => document.getElementById(id));
+  const slotsWrap = document.getElementById("slots");
+  const payTimeBtn = document.getElementById("payTimeBtn");
+  const phoneBox = document.getElementById("phoneBox");
+  const phoneInput = document.getElementById("phoneInput");
+
+  const LANDING_BASE = 15000;
+  const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
+
+  let timeService = "";
+  let timePrice = "";
+  let selectedSlot = "";
+
+  function showView(id) {
+    views.forEach((v) => v.classList.toggle("hidden", v.id !== id));
+  }
+
+  function openModal() {
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function finish(text) {
+    doneText.textContent = text;
+    showView("viewDone");
+  }
+
+  /* --- Услуга 1: выбор времени --- */
+  function resetSlots() {
+    selectedSlot = "";
+    slotsWrap.querySelectorAll(".slot").forEach((s) => s.classList.remove("selected"));
+    payTimeBtn.disabled = true;
+    payTimeBtn.textContent = "Выберите время";
+  }
+
+  document.querySelectorAll("[data-time]").forEach((b) =>
+    b.addEventListener("click", () => {
+      timeService = b.dataset.service;
+      timePrice = b.dataset.price;
+      modalTitle.textContent = timeService;
+      modalSub.textContent = timePrice;
+      resetSlots();
+      showView("viewTime");
+      openModal();
+    })
+  );
+
+  slotsWrap.querySelectorAll(".slot").forEach((s) =>
+    s.addEventListener("click", () => {
+      slotsWrap.querySelectorAll(".slot").forEach((el) => el.classList.remove("selected"));
+      s.classList.add("selected");
+      selectedSlot = s.dataset.slot;
+      payTimeBtn.disabled = false;
+      payTimeBtn.textContent = `Оплатить ${timePrice} по СБП`;
+    })
+  );
+
+  payTimeBtn.addEventListener("click", () => {
+    if (!selectedSlot) return;
+    finish(`«${timeService}» — ${selectedSlot}. Это демонстрация витрины Openly, реальная оплата не проводится.`);
+  });
+
+  /* --- Услуга 2: опции и способ связи --- */
+  const addBoxes = document.querySelectorAll("[data-add]");
+  const landingPrice = document.getElementById("landingPrice");
+  const landingBtn = document.getElementById("landingBtn");
+
+  function landingTotal() {
+    let total = LANDING_BASE;
+    addBoxes.forEach((c) => { if (c.checked) total += Number(c.dataset.add); });
+    return total;
+  }
+
+  function refreshLanding() {
+    const total = landingTotal();
+    landingPrice.textContent = fmt(total);
+    landingBtn.textContent = `Обсудить задачу — ${fmt(total)}`;
+  }
+
+  addBoxes.forEach((c) => c.addEventListener("change", refreshLanding));
+
+  landingBtn.addEventListener("click", () => {
+    modalTitle.textContent = "Как удобнее связаться?";
+    modalSub.textContent = `Дизайн и сборка лендинга · ${fmt(landingTotal())}`;
+    phoneBox.classList.add("hidden");
+    phoneInput.value = "";
+    showView("viewContact");
+    openModal();
+  });
+
+  document.querySelectorAll("[data-contact]").forEach((b) =>
+    b.addEventListener("click", () => {
+      finish(`Спасибо! Свяжемся с вами в «${b.dataset.contact}». Это демонстрация витрины Openly.`);
+    })
+  );
+
+  document.getElementById("phoneToggle").addEventListener("click", () => {
+    phoneBox.classList.toggle("hidden");
+    if (!phoneBox.classList.contains("hidden")) phoneInput.focus();
+  });
+
+  document.getElementById("phoneSubmit").addEventListener("click", () => {
+    if (phoneInput.value.trim().length < 5) {
+      phoneInput.focus();
+      return;
+    }
+    finish("Спасибо! Перезвоним по указанному номеру. Это демонстрация витрины Openly.");
+  });
+
+  /* --- Иконки связи в профиле: безопасное демо-окно вместо внешних ссылок --- */
+  document.querySelectorAll("[data-contact-icon]").forEach((b) =>
+    b.addEventListener("click", () => {
+      modalTitle.textContent = "Как связаться со специалистом";
+      modalSub.textContent = "Демо-страница Openly";
+      showView("viewContacts");
+      openModal();
+    })
+  );
+
+  /* --- Услуга 3: покупка файла --- */
+  document.querySelectorAll("[data-buy]").forEach((b) =>
+    b.addEventListener("click", () => {
+      modalTitle.textContent = "Чек-лист: 25 точек роста конверсии";
+      modalSub.textContent = "990 ₽ · цифровой файл";
+      showView("viewBuy");
+      openModal();
+    })
+  );
+
+  document.getElementById("payBuyBtn").addEventListener("click", () => {
+    finish("Файл отправлен на почту (демо-режим Openly). Реальная оплата не проводится.");
+  });
+
+  /* --- Общее --- */
+  document.querySelectorAll("[data-modal-close]").forEach((b) => b.addEventListener("click", closeModal));
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+</script>
+</body>
+</html>
