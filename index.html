@@ -44,6 +44,11 @@ nav{display:none;gap:28px;font-size:14px;color:var(--mute)}nav a:hover{color:var
 h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.045em;line-height:1.02;max-width:13ch;text-wrap:balance}
 .lead{margin-top:24px;font-size:20px;color:var(--mute);max-width:32em}
 .cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:640px){
+.hero{padding-left:20px;padding-right:20px}
+h1{font-size:clamp(32px,9vw,34px);line-height:1.15}
+.cta .btn{width:100%}
+}
 .facts{margin-top:44px;display:inline-grid;grid-template-columns:repeat(3,auto);border-radius:20px;padding:6px 0}
 .facts div{padding:12px 28px}.facts div+div{border-left:1px solid var(--hair)}
 .facts b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em}.facts span{font-size:13px;color:var(--mute)}
