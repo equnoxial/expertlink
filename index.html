@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Openly — витрина услуг, запись и оплата по СБП</title>
+<meta name="description" content="Одна ссылка для профиля: услуги, онлайн-запись и прямая оплата по СБП без комиссий.">
+<link rel="icon" type="image/png" href="openly.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D1D1F;--mute:#6E6E73;--hair:rgba(60,60,67,.14);--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.75);--sh:0 1px 0 rgba(255,255,255,.9) inset,0 12px 40px -8px rgba(40,50,90,.14);--acc:#0071E3;--acc-h:#0A7CF0;--accfg:#fff;--tint:rgba(0,113,227,.1);--field:rgba(255,255,255,.7);--ok:#1A8F4E;--okbg:rgba(52,199,89,.16);--err:#D70015;--bg1:#FBFBFD;--bg2:#F2F4F9;--m1:#FFE3D2;--m2:#E0DAFF;--m3:#CCE8FF;--m4:#D8F5E5;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px));height:100%}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(48vw 48vw at 88% 4%,var(--m1),transparent 70%),radial-gradient(52vw 52vw at 4% 38%,var(--m3),transparent 70%),radial-gradient(46vw 46vw at 70% 62%,var(--m2),transparent 70%),radial-gradient(50vw 50vw at 10% 96%,var(--m4),transparent 70%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);z-index:60}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.08}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.glass,.card,.plan,.prof,.dlg{background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border:1px solid var(--gb);box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 16px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:15px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--acc);color:var(--accfg);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px -4px rgba(0,113,227,.45)}.b1:hover{background:var(--acc-h)}
+.b2{background:var(--glass);color:var(--ink);border-color:var(--gb);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--sh)}.b2:hover{background:var(--gb)}
+/* Пружинящая клавиша */
+.btn.spring{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background-color .2s ease;will-change:transform}
+.btn.spring:hover:not(:disabled){transform:translateY(-2px) scale(1.01);box-shadow:0 8px 20px -4px rgba(0,102,230,.35)}
+.btn.spring:active:not(:disabled){transform:translateY(1px) scale(.97);box-shadow:0 2px 6px rgba(0,102,230,.2)}
+.sm{padding:9px 16px;font-size:14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.03em}
+nav{display:none;gap:28px;font-size:14px;color:var(--mute)}nav a:hover{color:var(--ink)}
+.hdr-r{display:flex;gap:8px}.hdr-r .b2{display:none}
+@media(min-width:560px){.hdr-r .b2{display:inline-flex}}
+@media(min-width:960px){nav{display:flex}}
+.hero{display:grid;gap:56px;padding:72px 0 96px;align-items:center}
+@media(min-width:960px){.hero{grid-template-columns:1.1fr .9fr;padding:104px 0 120px}}
+h1{font-size:clamp(40px,6vw,68px);letter-spacing:-.045em;line-height:1.02;max-width:13ch;text-wrap:balance}
+.lead{margin-top:24px;font-size:20px;color:var(--mute);max-width:32em}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.facts{margin-top:44px;display:inline-grid;grid-template-columns:repeat(3,auto);border-radius:20px;padding:6px 0}
+.facts div{padding:12px 28px}.facts div+div{border-left:1px solid var(--hair)}
+.facts b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em}.facts span{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.facts{grid-template-columns:1fr;display:grid}.facts div+div{border-left:0;border-top:1px solid var(--hair)}}
+.prof{border-radius:32px;padding:24px;max-width:400px;width:100%;margin:0 auto}
+.phone{width:100%;max-width:392px;margin:0 auto;border-radius:52px;padding:12px;background:linear-gradient(160deg,#E4E6EB,#AEB3BD);border:1px solid rgba(110,116,130,.4);box-shadow:0 40px 80px -28px rgba(30,40,80,.34),0 2px 6px rgba(30,40,80,.08),inset 0 1px 0 rgba(255,255,255,.6)}
+.phone-screen{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:680px;border-radius:42px;background:rgba(255,255,255,.66);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:104px;height:28px;border-radius:999px;background:var(--ink);z-index:3}
+.sbar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:14px 26px 0;font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif}
+.sbar-ic{display:flex;align-items:center;gap:6px}
+.home{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:124px;height:5px;border-radius:999px;background:rgba(60,60,67,.3)}
+@media(min-width:640px){.phone{margin:0 0 0 auto}}
+@media(min-width:960px){.phone{margin-right:-92px}}
+.phone .prof{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;max-width:336px;margin:0 auto;align-self:center;padding:48px 20px 22px}
+.who{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.ava{position:relative;width:54px;height:54px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#FFB48A,#B79CFF);box-shadow:0 4px 12px -2px rgba(120,90,200,.4)}
+.ava img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.5)}
+.ava .ini{position:absolute;inset:0;display:none;place-items:center;color:#fff;font-weight:600;font-size:18px}
+.who p{font-weight:600}.who small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:14px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.svc{margin-top:14px;display:grid;gap:10px}
+.svc li{padding:16px;border-radius:20px;background:var(--field);border:1px solid var(--gb)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.row h3{font-size:16px;letter-spacing:-.015em;line-height:1.3}.price{font-weight:600;white-space:nowrap}
+.free{font-size:13px;font-weight:600;color:var(--ok);background:var(--okbg);padding:3px 10px;border-radius:999px}
+.dur{font-size:14px;color:var(--mute);margin-top:2px}
+.svc .btn{margin-top:12px;width:100%;padding:12px}
+.status{margin-top:14px;min-height:22px;font-size:14px;color:var(--mute)}
+section.blk{padding:88px 0}
+h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
+.aud{margin-top:44px;border-radius:28px;display:grid;overflow:hidden}
+.aud li{padding:32px;display:grid;gap:8px;align-content:start}
+.aud h3{font-size:21px;letter-spacing:-.02em}.aud p{color:var(--mute)}
+@media(min-width:800px){.aud{grid-template-columns:repeat(3,1fr)}.aud li+li{border-left:1px solid var(--hair)}}
+@media(max-width:799px){.aud li+li{border-top:1px solid var(--hair)}}
+.grid{margin-top:44px;display:grid;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}.c3{grid-column:span 3}.c2{grid-column:span 2}}
+.card{border-radius:28px;padding:32px}
+.card h3{font-size:22px;letter-spacing:-.025em}.card>p{margin-top:8px;color:var(--mute)}
+.opts{margin-top:24px;display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--field);border:1px solid var(--gb);cursor:pointer;transition:background .2s,border-color .2s}
+.opt:hover{background:var(--gb)}.opt:has(input:checked){border-color:var(--acc);background:var(--tint)}
+.opt span{display:flex;align-items:center;gap:12px}.opt b{font-weight:600;white-space:nowrap}
+.opt input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.sum{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;padding:16px 4px 0;border-top:1px solid var(--hair)}
+.sum span{color:var(--mute)}.sum output{font-size:32px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.slots{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots button{font:500 15px -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:13px 0;border-radius:14px;background:var(--field);border:1px solid var(--gb);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s}
+.slots button:hover:not(:disabled):not([aria-pressed="true"]){background:var(--gb)}
+.slots button[aria-pressed="true"]{background:var(--acc);border-color:transparent;color:var(--accfg);box-shadow:0 6px 16px -4px rgba(0,113,227,.45)}
+.slots button:disabled{color:var(--mute);opacity:.5;text-decoration:line-through;cursor:not-allowed}
+.chips{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;font-weight:500}
+.chips span{padding:7px 14px;border-radius:999px;background:var(--field);border:1px solid var(--gb)}.chips .ok{background:var(--okbg);color:var(--ok);border-color:transparent}
+.steps{margin-top:44px;display:grid;border-radius:28px;overflow:hidden;counter-reset:s}
+.steps li{counter-increment:s;padding:32px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--accfg);font-weight:600;margin-bottom:20px;box-shadow:0 6px 16px -4px rgba(0,113,227,.45)}
+.steps h3{font-size:21px;letter-spacing:-.02em}.steps p{margin-top:8px;color:var(--mute)}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}.steps li+li{border-left:1px solid var(--hair)}}
+@media(max-width:799px){.steps li+li{border-top:1px solid var(--hair)}}
+.plans{margin-top:44px;display:grid;gap:16px}
+@media(min-width:800px){.plans{grid-template-columns:1fr 1fr}}
+.plan{display:flex;flex-direction:column;border-radius:32px;padding:36px}
+.plan.main{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),var(--sh)}
+.plan h3{font-size:24px}.tag{font-size:13px;font-weight:500;color:var(--mute);background:var(--field);border-radius:999px;padding:4px 12px}
+.amt{margin-top:16px;font-size:48px;font-weight:600;letter-spacing:-.045em;line-height:1}.amt small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--mute);margin-left:6px}
+.plan ul{margin:28px 0 32px;display:grid;gap:12px;color:var(--mute);flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:5px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+footer{border-top:1px solid var(--hair);padding:48px 0;background:var(--glass);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+footer p{margin-top:12px;max-width:30em;font-size:14px;color:var(--mute)}
+.fl{display:grid;gap:6px;font-size:14px;color:var(--acc)}.fl a:hover{text-decoration:underline}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;color:var(--ink)}
+dialog::backdrop{background:rgba(15,23,42,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:all .2s}
+.dlg{width:min(26rem,calc(100vw - 32px));border-radius:16px;padding:28px;background:#fff;border:1px solid #E5E7EB;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
+.dlg h2{font-size:26px}.x{background:none;border:0;color:var(--mute);cursor:pointer;padding:4px;border-radius:50%}.x:hover{color:var(--ink)}
+form{margin-top:20px;display:grid;gap:16px}
+label.l{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field{width:100%;font:400 16px -apple-system,BlinkMacSystemFont,Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--gb);border-radius:14px;padding:13px 16px;transition:box-shadow .2s,border-color .2s}
+.dlg .field{background:#fff;border-color:#D1D5DB}
+.field:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px var(--tint)}
+.field[aria-invalid="true"]{border-color:var(--err)}
+.err{margin-top:6px;font-size:14px;color:var(--err)}.hidden{display:none}
+.note{text-align:center;font-size:14px;color:var(--mute)}.note a{color:var(--acc);font-weight:500}
+.done{text-align:center;padding:16px 0 0}.done .ck{width:56px;height:56px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 20px}
+.done h3{font-size:22px}.done p{margin-top:8px;color:var(--mute)}
+.in{animation:in .6s cubic-bezier(.2,.8,.2,1) both}@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}html{scroll-behavior:auto}.btn,.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Openly — на главную">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--acc)"/><path d="M16 8a8 8 0 1 0 8 8" fill="none" stroke="var(--accfg)" stroke-width="3.2" stroke-linecap="round"/><circle cx="23" cy="9" r="2.4" fill="var(--accfg)"/></svg>
+      Openly
+    </a>
+    <nav aria-label="Разделы"><a href="#audience">Кому подойдёт</a><a href="#features">Возможности</a><a href="#how">Как это работает</a><a href="#pricing">Тарифы</a></nav>
+    <div class="hdr-r"><a href="demo/index.html" class="btn b2 sm spring">Живой пример</a><button type="button" class="btn b1 sm spring" data-open>Ранний доступ</button></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="in">
+    <h1>Одна ссылка вместо сайта и переписок в личке</h1>
+    <p class="lead">В Openly собраны ваши услуги, онлайн-запись и прямая оплата по СБП. Витрина готова за 3 минуты — без конструкторов и долгих согласований в чате.</p>
+    <div class="cta"><button type="button" class="btn b1 spring" data-open>Создать витрину бесплатно</button><a href="demo/index.html" class="btn b2 spring">Посмотреть живой пример</a></div>
+    <div class="facts glass">
+      <div><b>3 минуты</b><span>до готовой витрины</span></div>
+      <div><b>0 %</b><span>комиссии с переводов</span></div>
+      <div><b>20 мест</b><span>настройка под ключ</span></div>
+    </div>
+  </div>
+
+  <div class="in" style="animation-delay:.12s">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="sbar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="sbar-ic">
+            <svg width="17" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="16" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></svg>
+            <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="19" height="9" rx="2.6"/><rect x="3" y="5" width="12" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M23 6.4v2.2" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="prof">
+          <div class="who">
+            <div class="ava" aria-hidden="true">
+              <img src="artem.png" alt="" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <span class="ini">АВ</span>
+            </div>
+            <div><p>Артём Волков</p><small><span class="dot" aria-hidden="true"></span>В сети, продуктовый дизайнер</small></div>
+          </div>
+          <ul class="svc" aria-label="Список услуг">
+            <li><div class="row"><h3>Экспресс-аудит сайта и конверсии</h3><span class="price">2 500 ₽</span></div><p class="dur">Видеоразбор, 20 минут</p><button type="button" class="btn b1" data-act="Переход к оплате по СБП появится в рабочей версии">Оплатить по СБП</button></li>
+            <li><div class="row"><h3>Дизайн и сборка лендинга</h3><span class="price">15 000 ₽</span></div><p class="dur">Прототип, дизайн, вёрстка</p><button type="button" class="btn b2" data-act="Здесь откроется чат со специалистом">Обсудить задачу</button></li>
+            <li><div class="row"><h3>Чек-лист: 25 точек роста конверсии</h3><span class="price">990 ₽</span></div><p class="dur">PDF, выдача сразу</p><button type="button" class="btn b2" data-act="Здесь откроется оплата цифрового файла">Купить файл</button></li>
+          </ul>
+          <p id="act" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="home" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audience" class="blk"><div class="wrap">
+  <h2>Кому подойдёт Openly</h2>
+  <ul class="aud glass">
+    <li><h3>Репетиторам и преподавателям</h3><p>Расписание уроков, форматы подготовки и оплата занятий — без напоминаний в чатах.</p></li>
+    <li><h3>Психологам и консультантам</h3><p>Опишите форматы сессий, дайте удобную запись и спокойную подачу услуг.</p></li>
+    <li><h3>Дизайнерам, маркетологам, фрилансерам</h3><p>Упакуйте типовые услуги и экспресс-аудиты, продавайте цифровые материалы.</p></li>
+  </ul>
+</div></section>
+
+<section id="features" class="blk"><div class="wrap">
+  <h2>Всё, что нужно для приёма клиентов</h2>
+  <div class="grid">
+    <div class="card c3">
+      <h3>Калькулятор дополнительных опций</h3>
+      <p>Клиент отмечает нужное и сразу видит итог. Попробуйте:</p>
+      <fieldset style="border:0;padding:0;margin:0" class="opts">
+        <legend class="sr" style="position:absolute;left:-9999px">Дополнительные опции к консультации</legend>
+        <label class="opt"><span><input type="checkbox" checked disabled> Онлайн-консультация, 50 минут</span><b>3 500 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" class="o" value="800"> Продление на 30 минут</span><b>+800 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" class="o" value="500"> Письменное резюме встречи</span><b>+500 ₽</b></label>
+        <label class="opt"><span><input type="checkbox" class="o" value="1200"> Повторная встреча со скидкой</span><b>+1 200 ₽</b></label>
+      </fieldset>
+      <div class="sum"><span>Итого</span><output id="total" aria-live="polite">3 500 ₽</output></div>
+    </div>
+    <div class="card c2">
+      <h3>Выбор времени для записи</h3>
+      <p>Свободные слоты на завтра — без переписки.</p>
+      <div id="slots" class="slots" role="group" aria-label="Свободные слоты"></div>
+    </div>
+    <div class="card c2">
+      <h3>Оплата по СБП без комиссии платформы</h3>
+      <p>Деньги идут сразу на счёт специалиста. Openly не берёт процент с переводов.</p>
+    </div>
+    <div class="card c3">
+      <h3>Быстрая связь и цифровые товары</h3>
+      <p>Кнопки Telegram, WhatsApp и Email — для индивидуальных задач. Гайды и файлы выдаются клиенту сразу после оплаты.</p>
+      <div class="chips"><span>Telegram</span><span>WhatsApp</span><span>Email</span><span class="ok">Гайд.pdf — выдача сразу</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how" class="blk"><div class="wrap">
+  <h2>Как это работает</h2>
+  <ol class="steps glass">
+    <li><h3>Оставьте заявку</h3><p>Запишитесь на ранний доступ — это займёт минуту.</p></li>
+    <li><h3>Передайте услуги</h3><p>Пришлите 2–3 услуги, цены и ссылку для оплаты. Мы бесплатно соберём вашу витрину.</p></li>
+    <li><h3>Поставьте ссылку</h3><p>Добавьте её в шапку профиля соцсетей или на доски объявлений — и принимайте клиентов.</p></li>
+  </ol>
+</div></section>
+
+<section id="pricing" class="blk"><div class="wrap">
+  <h2>Тарифы</h2>
+  <div class="plans">
+    <article class="plan main">
+      <h3>Старт</h3>
+      <p class="amt">0 ₽<small>навсегда</small></p>
+      <ul><li>До 3 услуг на витрине</li><li>Приём оплат по СБП</li><li>Кнопки мессенджеров</li><li>Базовое расписание</li><li>Бесплатная настройка под ключ для первых 20 участников</li></ul>
+      <button type="button" class="btn b1 spring" data-open>Выбрать «Старт»</button>
+    </article>
+    <article class="plan">
+      <div class="row" style="align-items:center"><h3>Pro</h3><span class="tag">Скоро</span></div>
+      <p class="amt">990 ₽<small>в месяц</small></p>
+      <ul><li>Неограниченное число услуг</li><li>Калькулятор дополнительных опций</li><li>Продажа цифровых файлов и чек-листов</li><li>Статистика переходов</li><li>Отключение логотипа Openly</li></ul>
+      <button type="button" class="btn b2 spring" data-open>Узнать о запуске Pro</button>
+    </article>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo">Openly</div><p>Персональная мини-витрина услуг с записью и оплатой по СБП для частных специалистов.</p></div>
+    <div class="fl"><a href="demo/index.html">Живой пример страницы</a><a href="https://t.me/openly_ru" target="_blank" rel="noopener">@openly_ru</a></div>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="dlg">
+    <div class="row" style="align-items:flex-start">
+      <h2 id="mTitle">Ранний доступ</h2>
+      <button type="button" id="mClose" class="x" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <form id="form" novalidate>
+      <div><label class="l" for="fName">Имя</label><input id="fName" name="name" class="field" autocomplete="given-name" required><p class="err hidden"></p></div>
+      <div><label class="l" for="fContact">Telegram или телефон</label><input id="fContact" name="contact" class="field" placeholder="@username или +7 900 000-00-00" required><p class="err hidden"></p></div>
+      <div><label class="l" for="fSpec">Специализация</label><input id="fSpec" name="spec" class="field" placeholder="Например, репетитор по математике" required><p class="err hidden"></p></div>
+      <div style="display:none" aria-hidden="true"><label>Сайт<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <p id="sendError" class="err hidden" role="alert"></p>
+      <button type="submit" class="btn b1" style="width:100%;border-radius:12px">Отправить заявку</button>
+      <p class="note">Не любите формы? Напишите в Telegram: <a href="https://t.me/openly_ru" target="_blank" rel="noopener">@openly_ru</a></p>
+    </form>
+    <div id="done" class="done hidden">
+      <div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 tabindex="-1" id="doneTitle">Заявка отправлена</h3>
+      <p>Мы свяжемся с вами в ближайшее время и поможем собрать витрину.</p>
+      <button type="button" class="btn b2" id="doneClose" style="margin-top:20px">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var fmt=function(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽'};
+  $$('[data-act]').forEach(function(b){b.addEventListener('click',function(){$('#act').textContent=b.getAttribute('data-act')})});
+  var opts=$$('.o');
+  opts.forEach(function(o){o.addEventListener('change',function(){var t=3500;opts.forEach(function(x){if(x.checked)t+=+x.value});$('#total').textContent=fmt(t)})});
+  var slots=['10:00','11:30','13:00','14:30','16:00','18:00'], busy={'13:00':1}, box=$('#slots');
+  slots.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+    if(busy[t])b.disabled=true;
+    b.addEventListener('click',function(){
+      $$('button',box).forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+    });
+    box.appendChild(b);
+  });
+  var dlg=$('#modal'), form=$('#form'), done=$('#done'), last=null;
+  function open(){last=document.activeElement;form.classList.remove('hidden');done.classList.add('hidden');form.reset();$$('.err').forEach(function(e){e.classList.add('hidden')});$$('.field').forEach(function(f){f.removeAttribute('aria-invalid')});dlg.showModal();$('#fName').focus()}
+  function close(){dlg.close()}
+  $$('[data-open]').forEach(function(b){b.addEventListener('click',open)});
+  $('#mClose').addEventListener('click',close);$('#doneClose').addEventListener('click',close);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+  dlg.addEventListener('close',function(){if(last&&last.focus)last.focus()});
+  function check(){
+    var ok=true, v=function(id){return $(id).value.trim()};
+    var rules=[
+      ['#fName',function(x){return x.length>=2&&/[A-Za-zА-Яа-яЁё]/.test(x)},'Введите имя — минимум 2 буквы'],
+      ['#fContact',function(x){var d=x.replace(/\D/g,'');return /^@?[A-Za-z0-9_]{5,32}$/.test(x)&&!/^\d+$/.test(x)||(/^[+\d\s()\-]+$/.test(x)&&d.length>=10&&d.length<=15)},'Укажите Telegram (@username) или телефон с кодом'],
+      ['#fSpec',function(x){return x.length>=2},'Напишите, чем вы занимаетесь']
+    ];
+    rules.forEach(function(r){
+      var el=$(r[0]), msg=el.parentNode.querySelector('.err'), good=r[1](v(r[0]));
+      el.setAttribute('aria-invalid',good?'false':'true');msg.textContent=good?'':r[2];msg.classList.toggle('hidden',good);
+      if(!good)ok=false;
+    });
+    return ok;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.elements.website.value){return}
+    if(!check()){var bad=$('[aria-invalid="true"]',form);if(bad)bad.focus();return}
+    var btn=form.querySelector('button[type="submit"]'),label=btn.textContent,sendError=$('#sendError');
+    sendError.classList.add('hidden');
+    btn.disabled=true;btn.textContent='Отправка…';
+    var text='🔥 Новая заявка на Openly!\nИмя: '+$('#fName').value.trim()+'\nСпециализация: '+$('#fSpec').value.trim()+'\nКонтакт: '+$('#fContact').value.trim();
+    fetch('https://api.telegram.org/bot9150451184:AAE-Ln4ip8Q5jzXtXWYBLXIE_XGFu5XisRU/sendMessage',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:'8598019505',text:text})
+    }).then(function(r){return r.json()}).then(function(d){
+      if(!d.ok)throw new Error('Telegram API error');
+      form.classList.add('hidden');done.classList.remove('hidden');$('#doneTitle').focus();
+    }).catch(function(){
+      sendError.textContent='Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.';
+      sendError.classList.remove('hidden');
+    }).then(function(){btn.disabled=false;btn.textContent=label});
+  });
+})();
+</script>
+</body>
+</html>
