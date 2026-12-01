@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Артём Волков — пример витрины на Openly</title>
+<meta name="description" content="Живой пример публичной витрины специалиста на платформе Openly: услуги, выбор времени и оплата по СБП." />
+<link rel="icon" type="image/png" href="../openly.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#1D1D1F;--mute:#6E6E73;--hair:rgba(60,60,67,.14);--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.75);--sh:0 1px 0 rgba(255,255,255,.9) inset,0 12px 40px -8px rgba(40,50,90,.14);--acc:#0071E3;--acc-h:#0A7CF0;--accfg:#fff;--tint:rgba(0,113,227,.1);--field:rgba(255,255,255,.7);--ok:#1A8F4E;--okbg:rgba(52,199,89,.16);--err:#D70015;--bg1:#FBFBFD;--bg2:#F2F4F9;--m1:#FFE3D2;--m2:#E0DAFF;--m3:#CCE8FF;--m4:#D8F5E5;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px));height:100%}
+body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(48vw 48vw at 88% 4%,var(--m1),transparent 70%),radial-gradient(52vw 52vw at 4% 38%,var(--m3),transparent 70%),radial-gradient(46vw 46vw at 70% 62%,var(--m2),transparent 70%),radial-gradient(50vw 50vw at 10% 96%,var(--m4),transparent 70%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);z-index:60}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.08}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:12px}
+.hidden{display:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.glass,.card,.dlg{background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border:1px solid var(--gb);box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 16px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:15px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .2s,transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.b1{background:var(--acc);color:var(--accfg);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px -4px rgba(0,113,227,.45)}.b1:hover:not(:disabled){background:var(--acc-h)}
+.b2{background:var(--glass);color:var(--ink);border-color:var(--gb);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--sh)}.b2:hover{background:var(--gb)}
+.sm{padding:9px 16px;font-size:14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.03em;min-width:0}
+.tagline{display:none;color:var(--mute);font-size:14px;white-space:nowrap}
+@media(min-width:640px){.tagline{display:inline}}
+main{padding:44px 0 80px}
+.layout{display:grid;gap:20px;align-items:start}
+@media(min-width:960px){.layout{grid-template-columns:minmax(0,384px) minmax(0,1fr);gap:24px}.side{position:sticky;top:84px}}
+.prof-card{border-radius:32px;overflow:hidden}
+.cover{height:112px;background:linear-gradient(135deg,#BBD6FF,#DCCEFF 60%,#E7DBFF)}
+.pbody{padding:0 24px 26px}
+.avatar{position:relative;margin-top:-40px;width:80px;height:80px;border-radius:50%;overflow:hidden;background:#EDEFF3;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 8px 20px -8px rgba(40,50,90,.4)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.5)}
+.avatar .ini{position:absolute;inset:0;display:none;place-items:center;font-weight:600;font-size:24px;color:#fff;background:linear-gradient(135deg,#FFB48A,#B79CFF)}
+.pname{margin-top:16px;font-size:24px;letter-spacing:-.03em}
+.role{margin-top:2px;font-size:15px;color:var(--mute)}
+.online{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:var(--ok);background:var(--okbg);padding:4px 11px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.bio{margin-top:16px;font-size:15px;color:var(--mute);line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:13px;font-weight:500;color:var(--mute);background:var(--field);border:1px solid var(--gb);border-radius:999px;padding:5px 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-radius:18px;overflow:hidden;background:var(--field);border:1px solid var(--gb)}
+.stats div{padding:14px 8px;text-align:center}.stats div+div{border-left:1px solid var(--hair)}
+.stats b{display:block;font-size:17px;font-weight:600;letter-spacing:-.03em}.stats span{font-size:12px;color:var(--mute)}
+.icons{display:flex;gap:8px;margin-top:18px}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--mute);background:var(--field);border:1px solid var(--gb);cursor:pointer;transition:background .2s,color .2s}
+.icon-btn:hover{background:var(--gb);color:var(--ink)}
+.sec-h{font-size:clamp(24px,3vw,30px);letter-spacing:-.035em}
+.svc-card{border-radius:28px;padding:28px;margin-top:16px}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--tint);border-radius:999px;padding:4px 12px}
+.svc-card h3{margin-top:14px;font-size:21px;letter-spacing:-.025em}
+.desc{margin-top:8px;color:var(--mute)}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-top:18px}
+.price{font-size:30px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.unit{font-size:14px;color:var(--mute)}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--field);border:1px solid var(--gb);cursor:pointer;font-size:15px;transition:background .2s,border-color .2s}
+.opt:hover{background:var(--gb)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--tint)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.muted{color:var(--mute)}
+.svc-card>.btn{margin-top:20px;width:100%}
+/* Пружинящая клавиша: только кнопки действия в карточках услуг */
+.svc-card>.btn{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background-color .2s ease;will-change:transform}
+.svc-card>.btn:hover:not(:disabled){transform:translateY(-2px) scale(1.01);box-shadow:0 8px 20px -4px rgba(0,102,230,.35)}
+.svc-card>.btn:active:not(:disabled){transform:translateY(1px) scale(.97);box-shadow:0 2px 6px rgba(0,102,230,.2)}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,24,40,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.modal.open{display:flex}
+.dlg{width:min(26rem,calc(100vw - 32px));max-height:90vh;overflow-y:auto;border-radius:28px;padding:28px;background:var(--glass)}
+.dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.dlg h3{font-size:22px;letter-spacing:-.025em}
+.sub{margin-top:2px;font-size:14px;color:var(--mute)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;padding:6px;border-radius:50%;display:grid;place-items:center}.x:hover{color:var(--ink)}
+.lbl{margin-top:20px;font-size:15px;font-weight:600}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.slot{padding:13px 12px;border-radius:16px;background:var(--field);border:1px solid var(--gb);color:var(--ink);font:500 15px -apple-system,BlinkMacSystemFont,Inter,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
+.slot:hover:not(.selected){background:var(--gb)}
+.slot.selected{background:var(--acc);border-color:transparent;color:var(--accfg);box-shadow:0 6px 16px -4px rgba(0,113,227,.45)}
+.stack{display:grid;gap:10px;margin-top:16px}
+.lead-sm{margin-top:16px;font-size:15px;color:var(--mute);line-height:1.55}
+.field{width:100%;font:400 16px -apple-system,BlinkMacSystemFont,Inter,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--gb);border-radius:14px;padding:13px 16px;transition:box-shadow .2s,border-color .2s}
+.field:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px var(--tint)}
+.note{margin-top:14px;text-align:center;font-size:13px;color:var(--mute)}
+.done{text-align:center;padding:4px 0}
+.done .ck{width:56px;height:56px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 18px}
+.done h3{font-size:21px}.done p{margin-top:8px;font-size:15px;color:var(--mute);line-height:1.55}
+.dlg-foot{margin-top:22px;display:flex;justify-content:center}
+.chip{display:inline-block;font-size:12px;font-weight:600;color:var(--mute);background:var(--field);border:1px solid var(--gb);border-radius:999px;padding:5px 12px}
+/* ===== Всплывающие окна: плотная карточка вместо «стекла» ===== */
+.modal{background:rgba(15,23,42,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:all .2s}
+.modal .dlg{background:#fff;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);-webkit-backdrop-filter:none;backdrop-filter:none}
+.modal .btn{border-radius:12px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+.modal .btn.b1{background:#111827;color:#fff}.modal .btn.b1:hover{background:#1F2937}
+.modal .btn.b1:disabled{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed}
+.modal .btn.b2{background:#F3F4F6;color:#111827}.modal .btn.b2:hover{background:#E5E7EB}
+.modal .x{width:32px;height:32px;padding:0;border-radius:8px;background:#F3F4F6;color:#4B5563;flex:none}
+.modal .x:hover{background:#E5E7EB;color:#111827}
+.modal .slot{border-radius:12px;background:#fff;border:1px solid #E5E7EB;color:#111827}
+.modal .slot:hover:not(.selected){background:#F3F4F6}
+.modal .slot.selected{background:#111827;border-color:#111827;color:#fff;box-shadow:none}
+.modal .field{background:#fff;border:1px solid #D1D5DB;border-radius:12px}
+.modal .field:focus{border-color:#111827;box-shadow:0 0 0 3px rgba(17,24,39,.12)}
+.modal .chip{background:#F3F4F6;border-color:#E5E7EB}
+.modal .done .ck{border-radius:12px}
+.modal :focus-visible{outline:2px solid #111827;outline-offset:2px;border-radius:12px}
+.in{animation:in .6s cubic-bezier(.2,.8,.2,1) both}@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}.opt,.slot{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a href="../index.html" class="logo" aria-label="Openly — на главную">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--acc)"/><path d="M16 8a8 8 0 1 0 8 8" fill="none" stroke="var(--accfg)" stroke-width="3.2" stroke-linecap="round"/><circle cx="23" cy="9" r="2.4" fill="var(--accfg)"/></svg>
+      Openly
+      <span class="tagline">· Пример публичной витрины</span>
+    </a>
+    <a href="../index.html" class="btn b1 sm">Создать такую же бесплатно</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+
+    <aside class="side in">
+      <div class="card prof-card">
+        <div class="cover"></div>
+        <div class="pbody">
+          <div class="avatar">
+            <img src="../artem.png" alt="Артём Волков" draggable="false" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <div class="ini">АВ</div>
+          </div>
+          <h1 class="pname">Артём Волков</h1>
+          <p class="role">Продуктовый дизайнер и разработчик сайтов</p>
+          <span class="online"><span class="dot" aria-hidden="true"></span>В сети</span>
+          <p class="bio">Помогаю запускать продукты и&nbsp;лендинги, которые продают: от&nbsp;прототипа и&nbsp;дизайна до&nbsp;готового кода.</p>
+          <div class="tags">
+            <span class="tag">Figma</span>
+            <span class="tag">Тильда</span>
+            <span class="tag">Лендинги</span>
+            <span class="tag">Аудит</span>
+          </div>
+          <div class="stats">
+            <div><b>7 лет</b><span>опыта</span></div>
+            <div><b>60+</b><span>проектов</span></div>
+            <div><b>5.0</b><span>рейтинг</span></div>
+          </div>
+          <div class="icons">
+            <button type="button" class="icon-btn" data-contact-icon aria-label="Telegram" title="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15z"/><path d="m8 13 8-6-5 9"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-contact-icon aria-label="WhatsApp" title="WhatsApp / VK">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8 8 0 1 1 8 19.4L3 21z"/><path d="M8.5 9.5c0 3 2 5 5 5 .8 0 1.2-.6 1.2-1.2l-1.4-.9-1 .8c-1-.4-1.8-1.2-2.2-2.2l.8-1-.9-1.4c-.6 0-1.2.4-1.2 1.2z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-contact-icon aria-label="Email" title="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="in" style="animation-delay:.1s">
+      <h2 class="sec-h">Услуги и материалы</h2>
+
+      <article class="card svc-card">
+        <span class="pill">Онлайн-разбор</span>
+        <h3>Экспресс-аудит сайта и конверсии</h3>
+        <p class="desc">Видеоразбор 20 минут: находим, где теряются заявки, и что исправить в первую очередь.</p>
+        <div class="price-row"><span class="price">2 500 ₽</span><span class="unit">за разбор</span></div>
+        <button class="btn b1" data-time data-service="Экспресс-аудит сайта и конверсии" data-price="2 500 ₽">Выбрать время и оплатить (СБП)</button>
+      </article>
+
+      <article class="card svc-card">
+        <span class="pill">Под ключ</span>
+        <h3>Дизайн и сборка лендинга</h3>
+        <p class="desc">Прототип, дизайн в Figma и вёрстка готовой страницы. Добавьте опции — итоговая цена обновится.</p>
+        <div class="price-row"><span class="price" id="landingPrice">15 000 ₽</span><span class="unit">базовая стоимость</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" data-add="5000"><span>Срочно за 2 дня <span class="muted">(+5 000 ₽)</span></span></label>
+          <label class="opt"><input type="checkbox" data-add="3000"><span>Копирайтинг текстов <span class="muted">(+3 000 ₽)</span></span></label>
+        </div>
+        <button id="landingBtn" class="btn b1">Обсудить задачу — 15 000 ₽</button>
+      </article>
+
+      <article class="card svc-card">
+        <span class="pill">Цифровой файл</span>
+        <h3>Чек-лист: 25 точек роста конверсии</h3>
+        <p class="desc">PDF-файл с практическими рекомендациями, которые можно внедрять сразу.</p>
+        <div class="price-row"><span class="price">990 ₽</span><span class="unit">скачать сразу</span></div>
+        <button class="btn b1" data-buy>Купить файл сразу (СБП)</button>
+      </article>
+    </section>
+
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="dlg">
+
+    <div class="dlg-head">
+      <div style="min-width:0">
+        <h3 id="modalTitle">Оформление</h3>
+        <p class="sub" id="modalSub"></p>
+      </div>
+      <button class="x" data-modal-close aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="viewTime" class="hidden">
+      <p class="lbl">Выберите удобное время</p>
+      <div class="slots" id="slots">
+        <button class="slot" data-slot="Сегодня, 14:00">Сегодня, 14:00</button>
+        <button class="slot" data-slot="Сегодня, 18:30">Сегодня, 18:30</button>
+        <button class="slot" data-slot="Завтра, 11:00">Завтра, 11:00</button>
+        <button class="slot" data-slot="Завтра, 16:00">Завтра, 16:00</button>
+        <button class="slot" data-slot="Ср, 12:00">Ср, 12:00</button>
+        <button class="slot" data-slot="Ср, 19:00">Ср, 19:00</button>
+      </div>
+      <button id="payTimeBtn" class="btn b1" style="width:100%;margin-top:20px" disabled>Выберите время</button>
+      <p class="note">Оплата по СБП · чек приходит на почту</p>
+    </div>
+
+    <div id="viewContact" class="hidden">
+      <p class="lead-sm">Выберите удобный способ связи — отвечу в течение рабочего дня.</p>
+      <div class="stack">
+        <button class="btn b1" data-contact="Telegram">Написать в Telegram</button>
+        <button class="btn b2" data-contact="WhatsApp / VK">Написать в WhatsApp / VK</button>
+        <button class="btn b2" id="phoneToggle">Оставить телефон, если нет мессенджеров</button>
+      </div>
+      <div id="phoneBox" class="hidden" style="margin-top:12px">
+        <input class="field" id="phoneInput" type="tel" placeholder="+7 999 123-45-67" />
+        <button class="btn b1" id="phoneSubmit" style="width:100%;margin-top:12px">Отправить</button>
+      </div>
+    </div>
+
+    <div id="viewBuy" class="hidden">
+      <p class="lead-sm">Файл придёт на&nbsp;почту сразу после оплаты. Стоимость — <span style="font-weight:600;color:var(--ink)">990 ₽</span>.</p>
+      <button id="payBuyBtn" class="btn b1" style="width:100%;margin-top:20px">Оплатить 990 ₽ по СБП</button>
+    </div>
+
+    <div id="viewDone" class="hidden done">
+      <div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Готово!</h3>
+      <p id="doneText"></p>
+      <button class="btn b2" data-modal-close style="width:100%;margin-top:20px">Закрыть</button>
+    </div>
+
+    <div id="viewContacts" class="hidden">
+      <p class="lead-sm">Демо-режим Openly: на реальной странице здесь откроется прямой диалог со&nbsp;специалистом или скопируется его контакт.</p>
+      <a href="../index.html" class="btn b1" style="width:100%;margin-top:20px">Создать свою витрину</a>
+    </div>
+
+    <div class="dlg-foot">
+      <span class="chip">Демо-режим Openly</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalSub = document.getElementById("modalSub");
+  const doneText = document.getElementById("doneText");
+  const views = ["viewTime", "viewContact", "viewBuy", "viewDone", "viewContacts"].map((id) => document.getElementById(id));
+  const slotsWrap = document.getElementById("slots");
+  const payTimeBtn = document.getElementById("payTimeBtn");
+  const phoneBox = document.getElementById("phoneBox");
+  const phoneInput = document.getElementById("phoneInput");
+
+  const LANDING_BASE = 15000;
+  const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
+
+  let timeService = "";
+  let timePrice = "";
+  let selectedSlot = "";
+
+  function showView(id) {
+    views.forEach((v) => v.classList.toggle("hidden", v.id !== id));
+  }
+
+  function openModal() {
+    if (!(window.CSS && CSS.supports("scrollbar-gutter", "stable"))) {
+      const sb = window.innerWidth - document.documentElement.clientWidth;
+      if (sb > 0) document.body.style.paddingRight = sb + "px";
+    }
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    document.body.style.paddingRight = "";
+  }
+
+  function finish(text) {
+    doneText.textContent = text;
+    showView("viewDone");
+  }
+
+  function resetSlots() {
+    selectedSlot = "";
+    slotsWrap.querySelectorAll(".slot").forEach((s) => s.classList.remove("selected"));
+    payTimeBtn.disabled = true;
+    payTimeBtn.textContent = "Выберите время";
+  }
+
+  document.querySelectorAll("[data-time]").forEach((b) =>
+    b.addEventListener("click", () => {
+      timeService = b.dataset.service;
+      timePrice = b.dataset.price;
+      modalTitle.textContent = timeService;
+      modalSub.textContent = timePrice;
+      resetSlots();
+      showView("viewTime");
+      openModal();
+    })
+  );
+
+  slotsWrap.querySelectorAll(".slot").forEach((s) =>
+    s.addEventListener("click", () => {
+      slotsWrap.querySelectorAll(".slot").forEach((el) => el.classList.remove("selected"));
+      s.classList.add("selected");
+      selectedSlot = s.dataset.slot;
+      payTimeBtn.disabled = false;
+      payTimeBtn.textContent = `Оплатить ${timePrice} по СБП`;
+    })
+  );
+
+  payTimeBtn.addEventListener("click", () => {
+    if (!selectedSlot) return;
+    finish(`«${timeService}» — ${selectedSlot}. Это демонстрация витрины Openly, реальная оплата не проводится.`);
+  });
+
+  const addBoxes = document.querySelectorAll("[data-add]");
+  const landingPrice = document.getElementById("landingPrice");
+  const landingBtn = document.getElementById("landingBtn");
+
+  function landingTotal() {
+    let total = LANDING_BASE;
+    addBoxes.forEach((c) => { if (c.checked) total += Number(c.dataset.add); });
+    return total;
+  }
+
+  function refreshLanding() {
+    const total = landingTotal();
+    landingPrice.textContent = fmt(total);
+    landingBtn.textContent = `Обсудить задачу — ${fmt(total)}`;
+  }
+
+  addBoxes.forEach((c) => c.addEventListener("change", refreshLanding));
+
+  landingBtn.addEventListener("click", () => {
+    modalTitle.textContent = "Как удобнее связаться?";
+    modalSub.textContent = `Дизайн и сборка лендинга · ${fmt(landingTotal())}`;
+    phoneBox.classList.add("hidden");
+    phoneInput.value = "";
+    showView("viewContact");
+    openModal();
+  });
+
+  document.querySelectorAll("[data-contact]").forEach((b) =>
+    b.addEventListener("click", () => {
+      finish(`Спасибо! Свяжемся с вами в «${b.dataset.contact}». Это демонстрация витрины Openly.`);
+    })
+  );
+
+  document.getElementById("phoneToggle").addEventListener("click", () => {
+    phoneBox.classList.toggle("hidden");
+    if (!phoneBox.classList.contains("hidden")) phoneInput.focus();
+  });
+
+  document.getElementById("phoneSubmit").addEventListener("click", () => {
+    if (phoneInput.value.trim().length < 5) {
+      phoneInput.focus();
+      return;
+    }
+    finish("Спасибо! Перезвоним по указанному номеру. Это демонстрация витрины Openly.");
+  });
+
+  document.querySelectorAll("[data-contact-icon]").forEach((b) =>
+    b.addEventListener("click", () => {
+      modalTitle.textContent = "Как связаться со специалистом";
+      modalSub.textContent = "";
+      showView("viewContacts");
+      openModal();
+    })
+  );
+
+  document.querySelectorAll("[data-buy]").forEach((b) =>
+    b.addEventListener("click", () => {
+      modalTitle.textContent = "Чек-лист: 25 точек роста конверсии";
+      modalSub.textContent = "990 ₽ · цифровой файл";
+      showView("viewBuy");
+      openModal();
+    })
+  );
+
+  document.getElementById("payBuyBtn").addEventListener("click", () => {
+    finish("Файл отправлен на почту (демо-режим Openly). Реальная оплата не проводится.");
+  });
+
+  document.querySelectorAll("[data-modal-close]").forEach((b) => b.addEventListener("click", closeModal));
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+</script>
+</body>
+</html>
